@@ -1,0 +1,465 @@
+/*
+====================================================
+JustStreamIt
+Style principal
+Approche Mobile First
+====================================================
+*/
+
+/*====================================================
+RESET
+====================================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #000000;
+    line-height: 1.5;
+}
+
+
+/*====================================================
+HEADER
+====================================================*/
+
+header {
+
+    background-color: #61737B;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px 25px;
+
+}
+
+header img {
+
+    height: 45px;
+
+}
+
+header h1 {
+
+    font-size: 1.7rem;
+
+    font-weight: normal;
+
+}
+
+
+/*====================================================
+MAIN
+====================================================*/
+
+main {
+
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+    padding: 0 20px;
+
+}
+
+
+/*====================================================
+TITRES
+====================================================*/
+
+section {
+
+    margin-bottom: 50px;
+
+}
+
+h2 {
+
+    margin-bottom: 20px;
+
+    font-size: 1.5rem;
+
+}
+
+h3 {
+
+    margin-bottom: 15px;
+
+}
+
+
+/*====================================================
+MEILLEUR FILM
+====================================================*/
+
+.best-movie {
+
+    border: 2px solid black;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.best-movie-image {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 300px;
+
+    margin: auto;
+
+    object-fit: cover;
+
+}
+
+.best-movie-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+/*====================================================
+BOUTONS
+====================================================*/
+
+button {
+
+    background: #E50914;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 999px;
+
+    padding: 10px 25px;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+}
+
+button:hover {
+
+    background: #B20710;
+
+}
+
+.toggle-button {
+
+    display: block;
+
+    margin: 25px auto 0 auto;
+
+}
+
+
+/*====================================================
+LISTE DES FILMS
+====================================================*/
+
+.movies-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+.movie-card {
+
+    width: 182px;
+
+    margin: auto;
+
+    cursor: pointer;
+
+}
+
+.movie-image {
+
+    display: block;
+
+    width: 182px;
+
+    height: 268px;
+
+    object-fit: cover;
+
+}
+
+.hidden-movie {
+
+    display: none;
+
+}
+
+
+/*====================================================
+SELECT
+====================================================*/
+
+label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+}
+
+select {
+
+    padding: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/*====================================================
+MODALE
+====================================================*/
+
+dialog {
+
+    border: none;
+
+    padding: 25px;
+
+    width: 90%;
+
+    max-width: 900px;
+    
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+}
+
+dialog::backdrop {
+
+    background: rgba(0,0,0,.75);
+
+}
+
+.modal-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.modal-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.modal-poster {
+
+    text-align: center;
+
+}
+
+#modal-image {
+
+    width: 250px;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+}
+
+#close-modal {
+
+    float: right;
+
+    margin-bottom: 20px;
+
+}
+
+#modal-description {
+
+    margin-top: 15px;
+
+}
+/*====================================================
+TABLETTE
+>= 768 px
+====================================================*/
+
+@media screen and (min-width: 768px) {
+
+    .movies-container {
+
+        grid-template-columns: repeat(2, 182px);
+
+        justify-content: center;
+
+    }
+
+    .best-movie {
+
+        flex-direction: row;
+
+        align-items: flex-start;
+
+    }
+
+    .best-movie-image {
+
+        width: 250px;
+
+        max-width: 250px;
+
+        margin: 0;
+
+        flex-shrink: 0;
+
+    }
+
+    .best-movie-content {
+
+        flex: 1;
+
+    }
+
+    .modal-content {
+
+        display: grid;
+
+        grid-template-columns: 1fr 250px;
+
+        gap: 30px;
+
+        align-items: start;
+
+    }
+
+    .modal-text {
+
+        order: 1;
+
+    }
+
+    .modal-poster {
+
+        order: 2;
+
+    }
+
+}
+
+
+/*====================================================
+ORDINATEUR
+>= 1024 px
+====================================================*/
+
+@media screen and (min-width: 1024px) {
+
+    main {
+
+        max-width: 1280px;
+
+    }
+
+    .movies-container {
+
+        grid-template-columns: repeat(3, 182px);
+
+        justify-content: center;
+
+    }
+
+    .best-movie {
+
+        padding: 25px;
+
+    }
+
+    .best-movie-image {
+
+        width: 300px;
+
+        max-width: 300px;
+
+    }
+
+    .modal-content {
+
+        grid-template-columns: 1fr 300px;
+
+    }
+
+}
+
+
+/*====================================================
+ACCESSIBILITE
+====================================================*/
+
+button:focus,
+select:focus {
+
+    outline: 2px solid #E50914;
+
+    outline-offset: 2px;
+
+}
+
+
+/*====================================================
+TRANSITIONS
+====================================================*/
+
+button,
+.movie-card img {
+
+    transition: opacity .2s ease;
+
+}
+
+button:hover,
+.movie-card img:hover {
+
+    opacity: .9;
+
+}

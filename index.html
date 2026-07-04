@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>JustStreamIt</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <img
+        src="assets/images/logo.png"
+        alt="Logo JustStreamIt">
+
+    <h1>Vidéos à la demande</h1>
+
+</header>
+
+<main>
+
+    <!-- ================================= -->
+    <!-- Meilleur film -->
+    <!-- ================================= -->
+
+    <section id="best-movie">
+
+        <h2>Meilleur film</h2>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- Films les mieux notés -->
+    <!-- ================================= -->
+
+    <section id="top-rated">
+
+        <h2>Films les mieux notés</h2>
+
+        <div class="movies-container"></div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- Catégorie 1 -->
+    <!-- ================================= -->
+
+    <section id="category-1">
+
+        <h2>Mystery</h2>
+
+        <div class="movies-container"></div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- Catégorie 2 -->
+    <!-- ================================= -->
+
+    <section id="category-2">
+
+        <h2>Crime</h2>
+
+        <div class="movies-container"></div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- Catégorie dynamique -->
+    <!-- ================================= -->
+
+    <section id="dynamic-category">
+
+        <h2>Autres</h2>
+
+        <label for="genres">
+
+            Choisir une catégorie :
+
+        </label>
+
+        <select id="genres">
+
+        </select>
+
+        <div class="movies-container"></div>
+
+    </section>
+
+</main>
+
+<!-- ================================================= -->
+<!-- TEMPLATE : meilleur film -->
+<!-- ================================================= -->
+
+<template id="best-movie-template">
+
+    <article
+        class="best-movie"
+        data-id="">
+
+        <img
+            class="best-movie-image"
+            src=""
+            alt="">
+
+        <div class="best-movie-content">
+
+            <h3 class="best-movie-title"></h3>
+
+            <p class="best-movie-description"></p>
+
+            <button class="details-button">
+
+                Détails
+
+            </button>
+
+        </div>
+
+    </article>
+
+</template>
+
+<!-- ================================================= -->
+<!-- TEMPLATE : carte film -->
+<!-- ================================================= -->
+
+<template id="movie-card-template">
+
+    <article
+        class="movie-card"
+        data-id="">
+
+        <img
+            class="movie-image"
+            src=""
+            alt="">
+
+    </article>
+
+</template>
+
+<!-- ================================================= -->
+<!-- MODALE -->
+<!-- ================================================= -->
+
+<dialog id="movie-modal">
+
+    <button
+        id="close-modal"
+        aria-label="Fermer">
+
+        ✕
+
+    </button>
+
+    <div class="modal-content">
+
+        <div class="modal-text">
+
+            <h2 id="modal-title"></h2>
+
+            <p>
+
+                <strong>Date :</strong>
+
+                <span id="modal-date"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Genre :</strong>
+
+                <span id="modal-genres"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Classification :</strong>
+
+                <span id="modal-rated"></span>
+
+            </p>
+
+            <p>
+
+                <strong>IMDb :</strong>
+
+                <span id="modal-score"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Durée :</strong>
+
+                <span id="modal-duration"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Pays :</strong>
+
+                <span id="modal-country"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Réalisateur :</strong>
+
+                <span id="modal-director"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Acteurs :</strong>
+
+                <span id="modal-actors"></span>
+
+            </p>
+
+            <p>
+
+                <strong>Box-office :</strong>
+
+                <span id="modal-income"></span>
+
+            </p>
+
+            <p id="modal-description"></p>
+
+        </div>
+
+        <div class="modal-poster">
+
+            <img
+                id="modal-image"
+                src=""
+                alt="">
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+
+</html>
