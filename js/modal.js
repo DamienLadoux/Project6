@@ -15,33 +15,24 @@ const modal = document.getElementById("movie-modal");
 
 const closeButton = document.getElementById("close-modal");
 
+const closeButtonBottom = document.getElementById("close-modal-bottom");
+
 /**
  * Références des éléments de la modale.
  */
 const modalElements = {
 
     title: document.getElementById("modal-title"),
-
     image: document.getElementById("modal-image"),
-
     date: document.getElementById("modal-date"),
-
     genres: document.getElementById("modal-genres"),
-
     rated: document.getElementById("modal-rated"),
-
     score: document.getElementById("modal-score"),
-
     duration: document.getElementById("modal-duration"),
-
     country: document.getElementById("modal-country"),
-
     director: document.getElementById("modal-director"),
-
     actors: document.getElementById("modal-actors"),
-
     income: document.getElementById("modal-income"),
-
     description: document.getElementById("modal-description")
 
 };
@@ -128,7 +119,9 @@ function fillModal(movie) {
     modalElements.image.alt =
         movie.title;
 
-    setModalFallbackImage(modalElements.image);
+    setModalFallbackImage(
+        modalElements.image
+    );
 
     modalElements.date.textContent =
         formatValue(movie.date_published);
@@ -194,9 +187,17 @@ async function openMovieModal(movieId) {
 }
 
 /**
- * Fermeture via le bouton.
+ * Fermeture via la croix.
  */
 closeButton.addEventListener(
+    "click",
+    closeModal
+);
+
+/**
+ * Fermeture via le bouton.
+ */
+closeButtonBottom.addEventListener(
     "click",
     closeModal
 );

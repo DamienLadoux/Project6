@@ -21,14 +21,11 @@ const CATEGORY_2 = "Crime";
 async function loadTopRatedMovies() {
 
     const movies = await getTopRatedMovies();
-
     displayBestMovie(movies[0]);
-
     displayCategory(
         "top-rated",
         movies.slice(1)
     );
-
 }
 
 /**
@@ -38,22 +35,16 @@ async function loadTopRatedMovies() {
  * @param {string} genre
  */
 async function loadCategory(sectionId, genre) {
-
     const movies = await getMoviesByGenre(genre);
-
     displayCategory(sectionId, movies);
-
 }
 
 /**
  * Charge la liste des genres.
  */
 async function loadGenres() {
-
     const genres = await getGenres();
-
     displayGenres(genres);
-
 }
 
 /**
@@ -62,56 +53,40 @@ async function loadGenres() {
  * @param {string} genre
  */
 async function loadDynamicCategory(genre) {
-
     const movies = await getMoviesByGenre(genre);
-
     displayCategory(
         "dynamic-category",
         movies
     );
-
 }
 
 /**
  * Initialise l'application.
  */
 async function initializeApplication() {
-
     try {
-
         await loadTopRatedMovies();
-
         await loadCategory(
             "category-1",
             CATEGORY_1
         );
-
         await loadCategory(
             "category-2",
             CATEGORY_2
         );
-
         await loadGenres();
-
         const select =
             document.getElementById("genres");
-
         if (select.options.length > 0) {
-
             await loadDynamicCategory(
                 select.value
             );
-
         }
-
     }
 
     catch (error) {
-
         console.error(error);
-
     }
-
 }
 
 /**
@@ -124,13 +99,9 @@ document.addEventListener("click", async (event) => {
      */
     const toggleButton =
         event.target.closest(".toggle-button");
-
     if (toggleButton) {
-
         toggleMovies(toggleButton);
-
         return;
-
     }
 
     /**
@@ -138,15 +109,11 @@ document.addEventListener("click", async (event) => {
      */
     const movieCard =
         event.target.closest(".movie-card");
-
     if (movieCard) {
-
         await openMovieModal(
             movieCard.dataset.id
         );
-
         return;
-
     }
 
     /**
@@ -154,22 +121,15 @@ document.addEventListener("click", async (event) => {
      */
     const detailsButton =
         event.target.closest(".details-button");
-
     if (detailsButton) {
-
         const article =
             detailsButton.closest("[data-id]");
-
         if (article) {
-
             await openMovieModal(
                 article.dataset.id
             );
-
         }
-
     }
-
 });
 
 /**
@@ -178,20 +138,16 @@ document.addEventListener("click", async (event) => {
 document
     .getElementById("genres")
     .addEventListener("change", async (event) => {
-
         await loadDynamicCategory(
             event.target.value
         );
-
     });
 
 /**
  * Responsive.
  */
 window.addEventListener("resize", () => {
-
     refreshResponsiveDisplay();
-
 });
 
 /**

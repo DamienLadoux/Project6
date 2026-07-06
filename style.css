@@ -18,419 +18,377 @@ RESET
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
+    background: #FFFFFF;
     color: #000000;
     line-height: 1.5;
 }
-
 
 /*====================================================
 HEADER
 ====================================================*/
 
 header {
-
     background-color: #61737B;
-
-    color: white;
-
     display: flex;
-
+    justify-content: center;
     align-items: center;
-
-    gap: 20px;
-
     padding: 15px 25px;
-
 }
 
 header img {
-
-    height: 45px;
-
+    height: 60px;
 }
 
 header h1 {
-
+    display: none;
+    color: white;
     font-size: 1.7rem;
-
     font-weight: normal;
-
 }
 
-
 /*====================================================
-MAIN
+CONTENU
 ====================================================*/
 
 main {
-
     max-width: 1200px;
-
     margin: 30px auto;
-
     padding: 0 20px;
-
 }
 
-
-/*====================================================
-TITRES
-====================================================*/
-
 section {
-
     margin-bottom: 50px;
-
 }
 
 h2 {
-
     margin-bottom: 20px;
-
     font-size: 1.5rem;
-
 }
 
 h3 {
-
-    margin-bottom: 15px;
-
+    margin: 0;
 }
-
 
 /*====================================================
 MEILLEUR FILM
 ====================================================*/
 
 .best-movie {
-
-    border: 2px solid black;
-
+    border: 2px solid #000000;
     padding: 20px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 20px;
-
 }
 
 .best-movie-image {
-
     display: block;
-
     width: 100%;
-
     max-width: 300px;
-
     margin: auto;
-
     object-fit: cover;
-
 }
 
 .best-movie-content {
-
     display: flex;
-
     flex-direction: column;
-
     gap: 15px;
-
 }
 
+.best-movie-description {
+    flex: 1;
+}
 
 /*====================================================
 BOUTONS
 ====================================================*/
 
 button {
-
     background: #E50914;
-
-    color: white;
-
+    color: #FFFFFF;
     border: none;
-
     border-radius: 999px;
-
-    padding: 10px 25px;
-
+    padding: 8px 22px;
+    font-size: 0.95rem;
     cursor: pointer;
-
-    font-size: 1rem;
-
 }
 
 button:hover {
-
-    background: #B20710;
-
+    background: #C30710;
 }
 
 .toggle-button {
-
     display: block;
-
     margin: 25px auto 0 auto;
-
 }
 
-
 /*====================================================
-LISTE DES FILMS
+LISTES DE FILMS
 ====================================================*/
 
 .movies-container {
-
     display: grid;
-
     grid-template-columns: 1fr;
-
     justify-content: center;
-
-    gap: 25px;
-
+    gap: 20px;
 }
 
 .movie-card {
-
+    position: relative;
     width: 182px;
-
+    height: 268px;
     margin: auto;
-
+    overflow: hidden;
     cursor: pointer;
-
 }
 
 .movie-image {
-
+    width: 100%;
+    height: 100%;
     display: block;
-
-    width: 182px;
-
-    height: 268px;
-
     object-fit: cover;
+}
 
+/*====================================================
+BANDEAU DES FILMS
+====================================================*/
+
+.movie-overlay {
+    position: absolute;
+    top: 8px;
+    left: 0px;
+    right: 0px;
+    height: 95px;
+    background: rgba(110,110,110,0.70);
+    padding: 10px;
+}
+
+.movie-title {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    color: #FFFFFF;
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.movie-overlay .details-button {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 18px;
+    font-size: 0.85rem;
 }
 
 .hidden-movie {
-
     display: none;
-
 }
-
 
 /*====================================================
 SELECT
 ====================================================*/
 
 label {
-
     display: block;
-
     margin-bottom: 10px;
-
 }
 
 select {
-
     padding: 8px;
-
     margin-bottom: 20px;
-
 }
-
 
 /*====================================================
 MODALE
 ====================================================*/
 
 dialog {
-
     border: none;
-
     padding: 25px;
-
     width: 90%;
-
     max-width: 900px;
-    
     max-height: 90vh;
-
     overflow-y: auto;
-
 }
 
 dialog::backdrop {
-
-    background: rgba(0,0,0,.75);
-
+    background: rgba(0,0,0,0.75);
 }
 
 .modal-content {
-
     display: flex;
-
     flex-direction: column;
-
-    gap: 20px;
-
 }
 
 .modal-text {
-
     display: flex;
-
     flex-direction: column;
-
-    gap: 10px;
-
+    gap: 8px;
 }
 
 .modal-poster {
-
-    text-align: center;
-
+    display: flex;
+    justify-content: center;
 }
 
 #modal-image {
-
     width: 250px;
-
     max-width: 100%;
-
+    height: auto;
     object-fit: cover;
-
 }
 
 #close-modal {
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    color: #E50914;
+    font-size: 2rem;
+    padding: 0;
+}
 
-    float: right;
-
-    margin-bottom: 20px;
-
+#close-modal-bottom {
+    display: none;
 }
 
 #modal-description {
-
     margin-top: 15px;
-
 }
+
+strong {
+    font-weight: bold;
+}
+
 /*====================================================
 TABLETTE
->= 768 px
+>=768px
 ====================================================*/
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width:768px) {
+
+    header {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    header h1 {
+        display: block;
+    }
 
     .movies-container {
-
-        grid-template-columns: repeat(2, 182px);
-
+        grid-template-columns: repeat(2,182px);
         justify-content: center;
-
+        gap: 20px;
     }
 
     .best-movie {
-
         flex-direction: row;
-
         align-items: flex-start;
-
     }
 
     .best-movie-image {
-
         width: 250px;
-
         max-width: 250px;
-
         margin: 0;
-
         flex-shrink: 0;
-
     }
 
     .best-movie-content {
-
         flex: 1;
-
     }
 
     .modal-content {
-
         display: grid;
-
-        grid-template-columns: 1fr 250px;
-
+        grid-template-columns: 1fr 260px;
         gap: 30px;
-
         align-items: start;
-
     }
 
     .modal-text {
-
-        order: 1;
-
+        grid-column: 1;
     }
 
     .modal-poster {
+        grid-column: 2;
+        justify-content: flex-end;
+    }
 
-        order: 2;
-
+    #modal-image {
+        width: 260px;
     }
 
 }
-
 
 /*====================================================
 ORDINATEUR
->= 1024 px
+>=1024px
 ====================================================*/
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width:1024px) {
 
     main {
-
         max-width: 1280px;
-
     }
 
     .movies-container {
-
-        grid-template-columns: repeat(3, 182px);
-
+        grid-template-columns: repeat(3,182px);
         justify-content: center;
-
+        gap: 25px;
     }
 
     .best-movie {
-
+        gap: 30px;
         padding: 25px;
-
     }
 
     .best-movie-image {
-
         width: 300px;
-
         max-width: 300px;
-
     }
 
     .modal-content {
-
+        display: grid;
         grid-template-columns: 1fr 300px;
+        gap: 30px;
+    }
 
+    #modal-image {
+        width: 300px;
+    }
+    #close-modal {
+        display: none;
+    }
+
+    #close-modal-bottom {
+        display: block;
+        margin: 30px auto 0 auto;
+    }
+
+
+    .modal-content {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 30px;
+        align-items: start;
+    }
+
+    #close-modal {
+        display: none;
+    }
+
+    #close-modal-bottom {
+        display: block;
+        align-self: center;
+        margin-top: auto;
+        margin-bottom: 15px;
     }
 
 }
-
 
 /*====================================================
 ACCESSIBILITE
@@ -438,28 +396,20 @@ ACCESSIBILITE
 
 button:focus,
 select:focus {
-
     outline: 2px solid #E50914;
-
     outline-offset: 2px;
-
 }
 
-
 /*====================================================
-TRANSITIONS
+ANIMATIONS
 ====================================================*/
 
 button,
 .movie-card img {
-
     transition: opacity .2s ease;
-
 }
 
 button:hover,
 .movie-card img:hover {
-
     opacity: .9;
-
 }

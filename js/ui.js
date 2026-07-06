@@ -46,15 +46,10 @@ function getVisibleMoviesCount() {
  * @param {HTMLImageElement} image
  */
 function setFallbackImage(image) {
-
     image.onerror = () => {
-
         image.onerror = null;
-
         image.src = "assets/images/no-image.jpg";
-
     };
-
 }
 
 /**
@@ -66,20 +61,14 @@ function setFallbackImage(image) {
 function createMovieCard(movie) {
 
     const fragment = movieCardTemplate.content.cloneNode(true);
-
     const article = fragment.querySelector(".movie-card");
-
     article.dataset.id = movie.id;
-
     const image = fragment.querySelector(".movie-image");
-
     image.src = movie.image_url;
     image.alt = movie.title;
-
+    fragment.querySelector(".movie-title").textContent = movie.title;
     setFallbackImage(image);
-
     return fragment;
-
 }
 
 /**
@@ -88,43 +77,28 @@ function createMovieCard(movie) {
  * @param {Object} movie
  */
 function displayBestMovie(movie) {
-
     const section = document.getElementById("best-movie");
-
     section.replaceChildren();
-
     const title = document.createElement("h2");
-
     title.textContent = "Meilleur film";
-
     section.appendChild(title);
-
     const fragment = bestMovieTemplate.content.cloneNode(true);
-
     const article = fragment.querySelector(".best-movie");
-
     article.dataset.id = movie.id;
-
     const image = fragment.querySelector(".best-movie-image");
-
     image.src = movie.image_url;
     image.alt = movie.title;
-
     setFallbackImage(image);
-
     fragment
         .querySelector(".best-movie-title")
         .textContent = movie.title;
-
     fragment
         .querySelector(".best-movie-description")
         .textContent =
             movie.description ||
             movie.long_description ||
             "";
-
     section.appendChild(fragment);
-
 }
 
 /**
@@ -133,17 +107,11 @@ function displayBestMovie(movie) {
  * @returns {HTMLButtonElement}
  */
 function createToggleButton() {
-
     const button = document.createElement("button");
-
     button.classList.add("toggle-button");
-
     button.dataset.expanded = "false";
-
     button.textContent = "Voir plus";
-
     return button;
-
 }
 /**
  * Affiche une catégorie.
@@ -152,57 +120,34 @@ function createToggleButton() {
  * @param {Array} movies
  */
 function displayCategory(sectionId, movies) {
-
     const section = document.getElementById(sectionId);
-
     const container = section.querySelector(".movies-container");
-
     container.replaceChildren();
-
     const visibleMovies = getVisibleMoviesCount();
-
     movies.forEach((movie, index) => {
-
         const card = createMovieCard(movie);
-
         const article = card.querySelector(".movie-card");
-
         if (index >= visibleMovies) {
-
             article.classList.add("hidden-movie");
-
         }
-
         container.appendChild(card);
-
     });
 
     let button = section.querySelector(".toggle-button");
-
     if (!button) {
-
         button = createToggleButton();
-
         section.appendChild(button);
-
     }
 
     if (movies.length <= visibleMovies) {
-
         button.style.display = "none";
-
     }
 
     else {
-
         button.style.display = "block";
-
         button.dataset.expanded = "false";
-
         button.textContent = "Voir plus";
-
     }
-
 }
 
 
@@ -212,23 +157,14 @@ function displayCategory(sectionId, movies) {
  * @param {Array} genres
  */
 function displayGenres(genres) {
-
     const select = document.getElementById("genres");
-
     select.replaceChildren();
-
     genres.forEach((genre) => {
-
         const option = document.createElement("option");
-
         option.value = genre.name;
-
         option.textContent = genre.name;
-
         select.appendChild(option);
-
     });
-
 }
 
 
@@ -238,21 +174,15 @@ function displayGenres(genres) {
  * @param {HTMLElement} section
  */
 function showMore(section) {
-
     section
         .querySelectorAll(".hidden-movie")
         .forEach((card) => {
-
             card.classList.remove("hidden-movie");
-
         });
 
     const button = section.querySelector(".toggle-button");
-
     button.dataset.expanded = "true";
-
     button.textContent = "Voir moins";
-
 }
 
 
@@ -262,45 +192,26 @@ function showMore(section) {
  * @param {HTMLElement} section
  */
 function showLess(section) {
-
     const visibleMovies = getVisibleMoviesCount();
-
     const cards = section.querySelectorAll(".movie-card");
-
     cards.forEach((card, index) => {
-
         if (index >= visibleMovies) {
-
             card.classList.add("hidden-movie");
-
         }
-
         else {
-
             card.classList.remove("hidden-movie");
-
         }
-
     });
 
     const button = section.querySelector(".toggle-button");
-
     if (cards.length <= visibleMovies) {
-
         button.style.display = "none";
-
     }
-
     else {
-
         button.style.display = "block";
-
         button.dataset.expanded = "false";
-
         button.textContent = "Voir plus";
-
     }
-
 }
 
 
@@ -311,21 +222,13 @@ function showLess(section) {
  * @param {HTMLButtonElement} button
  */
 function toggleMovies(button) {
-
     const section = button.closest("section");
-
     if (button.dataset.expanded === "true") {
-
         showLess(section);
-
     }
-
     else {
-
         showMore(section);
-
     }
-
 }
 
 
@@ -334,33 +237,21 @@ function toggleMovies(button) {
  * lors du redimensionnement de la fenêtre.
  */
 function refreshResponsiveDisplay() {
-
     document
         .querySelectorAll("section")
         .forEach((section) => {
-
             const container = section.querySelector(".movies-container");
-
             if (!container) {
-
                 return;
-
             }
 
             const button = section.querySelector(".toggle-button");
-
             if (!button) {
-
                 return;
-
             }
 
             if (button.dataset.expanded === "false") {
-
                 showLess(section);
-
             }
-
         });
-
 }
